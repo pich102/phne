@@ -1,0 +1,625 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechPhone Shop - Premium Smartphones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .cart-item-enter {
+            animation: slideIn 0.3s forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-mobile-alt text-2xl text-blue-600"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">TechPhone<span class="text-blue-600">Shop</span></h1>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="#products" class="text-gray-700 hover:text-blue-600 font-medium">Products</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                </nav>
+                
+                <!-- Cart Icon with badge -->
+                <div class="flex items-center space-x-6">
+                    <div class="relative">
+                        <button id="cart-button" class="text-gray-700 hover:text-blue-600">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </button>
+                    </div>
+                    <button class="md:hidden" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="#products" class="text-gray-700 hover:text-blue-600 font-medium">Products</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-r from-blue-50 to-indigo-50 py-12 md:py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Premium Smartphones <span class="text-blue-600">At Best Prices</span></h2>
+                    <p class="text-gray-600 mb-8 text-lg">Discover the latest smartphones from top brands with exclusive deals and discounts. Free shipping on all orders.</p>
+                    <a href="#products" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg shadow-md transition duration-300">Shop Now</a>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-full flex items-center justify-center">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2972/2972425.png" alt="Smartphone" class="w-48 h-48 md:w-64 md:h-64 object-contain">
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
+                            <div class="text-sm text-gray-500">Starting at</div>
+                            <div class="text-2xl font-bold text-blue-600">$299</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Filter Section -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4 md:mb-0">Our <span class="text-blue-600">Products</span></h3>
+                
+                <div class="flex flex-wrap gap-2">
+                    <button class="filter-btn active px-4 py-2 rounded-lg bg-blue-600 text-white" data-filter="all">All Phones</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300" data-filter="apple">Apple</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300" data-filter="samsung">Samsung</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300" data-filter="google">Google</button>
+                    <button class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300" data-filter="oneplus">OnePlus</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div id="product-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <div class="relative">
+                        <div class="w-full h-80 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-2xl"></div>
+                        <div class="absolute -bottom-6 -right-6 w-64 h-64 bg-gradient-to-tr from-blue-600 to-indigo-700 rounded-2xl"></div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">About <span class="text-blue-600">TechPhoneShop</span></h2>
+                    <p class="text-gray-600 mb-6">We are a leading online retailer of premium smartphones, dedicated to providing the latest technology at competitive prices. Our mission is to make cutting-edge mobile technology accessible to everyone.</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Authentic products with manufacturer warranty</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Free shipping on all orders</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">30-day return policy</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">24/7 customer support</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg shadow-md transition duration-300">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-2xl font-bold text-gray-800">Your Cart</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="mb-8">
+                <!-- Cart items will be loaded here -->
+                <div id="empty-cart-message" class="text-center py-10">
+                    <i class="fas fa-shopping-cart text-5xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-500">Your cart is empty</p>
+                </div>
+            </div>
+            
+            <div id="cart-summary" class="hidden border-t pt-6">
+                <div class="flex justify-between mb-2">
+                    <span class="text-gray-600">Subtotal</span>
+                    <span id="cart-subtotal" class="font-medium">$0.00</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span class="text-gray-600">Shipping</span>
+                    <span class="font-medium text-green-600">FREE</span>
+                </div>
+                <div class="flex justify-between mb-6 text-lg font-bold">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg shadow-md transition duration-300">Checkout</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Backdrop for cart sidebar -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-mobile-alt text-2xl text-blue-400"></i>
+                        <h3 class="text-2xl font-bold">TechPhone<span class="text-blue-400">Shop</span></h3>
+                    </div>
+                    <p class="text-gray-400">Your trusted source for premium smartphones and accessories since 2015.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Contact Us</h4>
+                    <div class="space-y-4 text-gray-400">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-blue-400 mr-3"></i>
+                            <span>123 Tech Street, San Francisco, CA</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-blue-400 mr-3"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-blue-400 mr-3"></i>
+                            <span>info@techphoneshop.com</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to get updates on new arrivals and special offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-3 rounded-l-lg w-full text-gray-800">
+                        <button class="bg-blue-600 hover:bg-blue-700 px-4 rounded-r-lg">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 TechPhoneShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "iPhone 14 Pro",
+                brand: "apple",
+                price: 999,
+                image: "https://images-cdn.ubuy.co.in/6570d60502eb8463386f1d68-2022-apple-iphone-14-pro-max-256gb.jpg",
+                description: "Latest iPhone with Dynamic Island and A16 Bionic chip",
+                specs: ["6.1-inch Super Retina XDR", "48MP Main Camera", "Always-On display"]
+            },
+            {
+                id: 2,
+                name: "Samsung Galaxy S23 Ultra",
+                brand: "samsung",
+                price: 1199,
+                image: "https://rukminim2.flixcart.com/image/480/640/xif0q/mobile/q/k/h/-original-imagzm8qmr7qxfhq.jpeg?q=90",
+                description: "Powerful Android phone with S Pen and 200MP camera",
+                specs: ["6.8-inch Dynamic AMOLED", "200MP Wide Camera", "Snapdragon 8 Gen 2"]
+            },
+            {
+                id: 3,
+                name: "Google Pixel 7 Pro",
+                brand: "google",
+                price: 899,
+                image: "https://m.media-amazon.com/images/I/61bFypVJVyL._AC_UF1000,1000_QL80_.jpg",
+                description: "Google's flagship with Tensor G2 chip and best-in-class camera",
+                specs: ["6.7-inch OLED", "50MP main sensor", "Tensor G2 chip"]
+            },
+            {
+                id: 4,
+                name: "OnePlus 11",
+                brand: "oneplus",
+                price: 699,
+                image: "https://m.media-amazon.com/images/I/81fRAoUL-fL._AC_SL1000__.jpg",
+                description: "Flagship killer with Hasselblad camera and fast charging",
+                specs: ["6.7-inch Fluid AMOLED", "50MP Hasselblad Camera", "Snapdragon 8 Gen 2"]
+            },
+            {
+                id: 5,
+                name: "iPhone 13",
+                brand: "apple",
+                price: 699,
+                image: "https://www.apple.com/newsroom/images/product/iphone/geo/Apple_iphone13_hero_geo_09142021_inline.jpg.large.jpg",
+                description: "Powerful and affordable iPhone with great battery life",
+                specs: ["6.1-inch Super Retina XDR", "Dual 12MP Camera", "A15 Bionic chip"]
+            },
+            {
+                id: 6,
+                name: "Samsung Galaxy Z Flip 4",
+                brand: "samsung",
+                price: 999,
+                image: "https://images-cdn.ubuy.co.in/635990d733c6247ca34d5899-samsung-galaxy-z-flip4-5g-512gb-8gb-ram.jpg",
+                description: "Compact foldable smartphone with flexible display",
+                specs: ["6.7-inch Foldable Dynamic AMOLED", "12MP Dual Camera", "Snapdragon 8+ Gen 1"]
+            },
+            {
+                id: 7,
+                name: "Google Pixel 6a",
+                brand: "google",
+                price: 449,
+                image: "https://mobilemall.pk/public_html/images/product/product_1637651934Google-Pixel-6a-price-.jpg",
+                description: "Affordable Pixel with Tensor chip and great camera",
+                specs: ["6.1-inch OLED", "12.2MP dual-pixel", "Google Tensor chip"]
+            },
+            {
+                id: 8,
+                name: "OnePlus Nord 2T",
+                brand: "oneplus",
+                price: 399,
+                image: "https://oasis.opstatics.com/content/dam/oasis/page/2022/operation/may/karen/Karen-Green-540x540-L.png",
+                description: "Mid-range phone with flagship features",
+                specs: ["6.43-inch Fluid AMOLED", "50MP Triple Camera", "MediaTek Dimensity 1300"]
+            }
+        ];
+
+        // Shopping Cart
+        let cart = [];
+        let cartCount = 0;
+        let cartTotal = 0;
+
+        // DOM Elements
+        const productContainer = document.getElementById('product-container');
+        const cartButton = document.getElementById('cart-button');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCartButton = document.getElementById('close-cart');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartSummary = document.getElementById('cart-summary');
+        const cartCountElement = document.getElementById('cart-count');
+        const cartSubtotalElement = document.getElementById('cart-subtotal');
+        const cartTotalElement = document.getElementById('cart-total');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts(products);
+            setupEventListeners();
+            updateCartCount();
+        });
+
+        // Render products to the page
+        function renderProducts(productsToRender) {
+            productContainer.innerHTML = '';
+            
+            productsToRender.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white rounded-xl shadow-md overflow-hidden';
+                
+                productCard.innerHTML = `
+                    <div class="p-6">
+                        <div class="flex justify-center mb-6">
+                            <img src="${product.image}" alt="${product.name}" class="h-40 object-contain">
+                        </div>
+                        <div class="mb-4">
+                            <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full ${getBrandColor(product.brand)}">${product.brand.charAt(0).toUpperCase() + product.brand.slice(1)}</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">${product.name}</h4>
+                        <p class="text-gray-600 mb-4">${product.description}</p>
+                        <div class="mb-4">
+                            <h5 class="font-medium text-gray-700 mb-2">Key Specs:</h5>
+                            <ul class="text-sm text-gray-600">
+                                ${product.specs.map(spec => `<li class="mb-1"><i class="fas fa-check text-green-500 mr-2"></i>${spec}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-2xl font-bold text-blue-600">$${product.price}</span>
+                            </div>
+                            <button class="add-to-cart-btn bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300" data-id="${product.id}">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productContainer.appendChild(productCard);
+            });
+            
+            // Add event listeners to "Add to Cart" buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+
+        // Get brand color for badges
+        function getBrandColor(brand) {
+            const colors = {
+                apple: 'bg-gray-800 text-white',
+                samsung: 'bg-blue-500 text-white',
+                google: 'bg-red-500 text-white',
+                oneplus: 'bg-red-600 text-white'
+            };
+            return colors[brand] || 'bg-gray-200 text-gray-800';
+        }
+
+        // Shopping Cart Functions
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            // Check if product is already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            showAddedToCartMessage(product.name);
+            
+            // If cart is open, update it
+            if (!cartSidebar.classList.contains('translate-x-full')) {
+                renderCartItems();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            renderCartItems();
+        }
+
+        function updateCartCount() {
+            cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCountElement.textContent = cartCount;
+            
+            // Calculate cart total
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+
+        function renderCartItems() {
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                cartSummary.classList.add('hidden');
+                return;
+            }
+            
+            emptyCartMessage.classList.add('hidden');
+            cartSummary.classList.remove('hidden');
+            
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item-enter flex items-center mb-6 pb-6 border-b';
+                cartItem.innerHTML = `
+                    <div class="flex-shrink-0 mr-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-contain">
+                    </div>
+                    <div class="flex-grow">
+                        <h5 class="font-medium text-gray-800">${item.name}</h5>
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="flex items-center">
+                                <button class="decrease-quantity w-8 h-8 flex items-center justify-center bg-gray-200 rounded-l" data-id="${item.id}">
+                                    <i class="fas fa-minus text-sm"></i>
+                                </button>
+                                <span class="quantity w-10 h-8 flex items-center justify-center bg-gray-100">${item.quantity}</span>
+                                <button class="increase-quantity w-8 h-8 flex items-center justify-center bg-gray-200 rounded-r" data-id="${item.id}">
+                                    <i class="fas fa-plus text-sm"></i>
+                                </button>
+                            </div>
+                            <span class="font-medium text-gray-800">$${item.price * item.quantity}</span>
+                        </div>
+                    </div>
+                    <button class="remove-item ml-4 text-gray-400 hover:text-red-500" data-id="${item.id}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            // Update cart totals
+            cartSubtotalElement.textContent = `$${cartTotal.toFixed(2)}`;
+            cartTotalElement.textContent = `$${cartTotal.toFixed(2)}`;
+            
+            // Add event listeners to cart item buttons
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(productId);
+                });
+            });
+            
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const item = cart.find(item => item.id === productId);
+                    if (item) {
+                        item.quantity += 1;
+                        updateCartCount();
+                        renderCartItems();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const item = cart.find(item => item.id === productId);
+                    if (item) {
+                        if (item.quantity > 1) {
+                            item.quantity -= 1;
+                        } else {
+                            removeFromCart(productId);
+                            return;
+                        }
+                        updateCartCount();
+                        renderCartItems();
+                    }
+                });
+            });
+        }
+
+        function showAddedToCartMessage(productName) {
+            // Create toast notification
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-6 right-6 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-y-0 transition-transform duration-300';
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-3"></i>
+                    <span>${productName} added to cart</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Remove toast after 3 seconds
+            setTimeout(() => {
+                toast.style.transform = 'translateY(-100px)';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Cart toggle
+            cartButton.addEventListener('click', () => {
+                cartSidebar.classList.remove('translate-x-full');
+                cartBackdrop.classList.remove('hidden');
+                renderCartItems();
+            });
+            
+            closeCartButton.addEventListener('click', closeCart);
+            cartBackdrop.addEventListener('click', closeCart);
+            
+            // Product filtering
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-blue-600', 'text-white');
+                        btn.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    
+                    this.classList.add('active', 'bg-blue-600', 'text-white');
+                    this.classList.remove('bg-gray-200', 'text-gray-700');
+                    
+                    // Filter products
+                    const filter = this.getAttribute('data-filter');
+                    
+                    if (filter === 'all') {
+                        renderProducts(products);
+                    } else {
+                        const filteredProducts = products.filter(product => product.brand === filter);
+                        renderProducts(filteredProducts);
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+        }
+
+        function closeCart() {
+            cartSidebar.classList.add('translate-x-full');
+            cartBackdrop.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
